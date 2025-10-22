@@ -31,7 +31,7 @@ Built with **React, TypeScript, Vite**, and styled using **Tailwind CSS**.
 
 ### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/your-username/weather-game.git
+git clone https://github.com/haykavanesyan/WeatherGuessingGame.git
 cd weather-game
 ```
 
