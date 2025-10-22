@@ -35,7 +35,7 @@ const WeatherGuessingGame = () => {
     [currentCityIndex],
   );
   const showInputError = useMemo(
-    () => !(guess === "" || /^[0-9]*$/.test(guess)),
+    () => !(guess === "" || /^[0-9]+$/.test(guess)),
     [guess],
   );
 

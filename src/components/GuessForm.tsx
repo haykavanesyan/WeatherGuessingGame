@@ -29,6 +29,7 @@ const GuessForm: React.FC<GuessFormProps> = ({
 
       <input
         type="number"
+        pattern="\d*"
         placeholder="Your guess in °C"
         value={guess}
         onChange={(e) => setGuess(e.target.value)}
