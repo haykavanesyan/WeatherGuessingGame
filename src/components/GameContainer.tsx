@@ -7,6 +7,7 @@ export interface GameContainerProps {
   correctCount: number;
   city: string;
   guess: string;
+  showInputError: boolean;
   setGuess: (val: string) => void;
   handleSubmit: () => void;
   handleRestart: () => void;
@@ -14,14 +15,15 @@ export interface GameContainerProps {
 }
 
 const GameContainer: React.FC<GameContainerProps> = ({
-  isGameOver,
-  correctCount,
   city,
   guess,
+  isLoading,
+  isGameOver,
+  correctCount,
+  showInputError,
   setGuess,
   handleSubmit,
   handleRestart,
-  isLoading,
 }) => {
   return (
     <div className="w-full max-w-md p-6 shadow-2xl rounded-2xl bg-white/80 backdrop-blur-md">
@@ -30,6 +32,7 @@ const GameContainer: React.FC<GameContainerProps> = ({
           city={city}
           guess={guess}
           isLoading={isLoading}
+          showInputError={showInputError}
           setGuess={setGuess}
           handleSubmit={handleSubmit}
         />

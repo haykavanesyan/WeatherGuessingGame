@@ -9,9 +9,15 @@ export interface Result {
   correct: boolean;
 }
 
-const OPEN_WEATHER_MAP_URL = 'https://api.openweathermap.org/data/2.5/weather'
+const OPEN_WEATHER_MAP_URL = "https://api.openweathermap.org/data/2.5/weather";
 
-const CITIES = ["Yerevan, Armenia", "Haifa, Israel", "New York, US", "London, UK", "Paris, France"];
+const CITIES = [
+  "Yerevan, Armenia",
+  "Haifa, Israel",
+  "New York, US",
+  "London, UK",
+  "Paris, France",
+];
 
 const WeatherGuessingGame = () => {
   const [currentCityIndex, setCurrentCityIndex] = useState<number>(0);
@@ -20,14 +26,26 @@ const WeatherGuessingGame = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const city = useMemo(() => CITIES[currentCityIndex], [currentCityIndex]);
-  const correctCount = useMemo(() => results.filter((result) => result.correct).length, [results]);
-  const isGameOver = useMemo(() =>currentCityIndex >= CITIES.length, [currentCityIndex]);
+  const correctCount = useMemo(
+    () => results.filter((result) => result.correct).length,
+    [results],
+  );
+  const isGameOver = useMemo(
+    () => currentCityIndex >= CITIES.length,
+    [currentCityIndex],
+  );
+  const showInputError = useMemo(
+    () => !(guess === "" || /^[0-9]*$/.test(guess)),
+    [guess],
+  );
 
   const handleSubmit = useCallback(async () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${OPEN_WEATHER_MAP_URL}?q=${city.split(',')[0]}&units=metric&appid=${import.meta.env.VITE_API_KEY}`);
+      const response = await fetch(
+        `${OPEN_WEATHER_MAP_URL}?q=${city.split(",")[0]}&units=metric&appid=${import.meta.env.VITE_API_KEY}`,
+      );
       const data = await response.json();
       const actualTemp = data.main?.temp;
 
@@ -65,6 +83,7 @@ const WeatherGuessingGame = () => {
         isLoading={isLoading}
         isGameOver={isGameOver}
         correctCount={correctCount}
+        showInputError={showInputError}
         setGuess={setGuess}
         handleSubmit={handleSubmit}
         handleRestart={handleRestart}
