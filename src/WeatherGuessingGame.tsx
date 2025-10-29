@@ -76,7 +76,7 @@ const WeatherGuessingGame = () => {
   }, []);
 
   return (
-    <div className="flex w-full flex-col items-center justify-center min-h-screen p-4 bg-gradient-to-br from-blue-50 to-blue-200">
+    <div className="flex w-full flex-col items-center md:justify-center min-h-screen p-4 bg-gradient-to-br from-blue-50 to-blue-200">
       <GameContainer
         city={city}
         guess={guess}
